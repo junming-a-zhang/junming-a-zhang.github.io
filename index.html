@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junming Zhang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a researcher's home page, warm but exact
+   IDEA a hand-knit striped sweater: each research line is one coloured thread woven through the page
+   PICTURE hero band of wavy knit stripes behind the headshot; each thread reappears as the colour of its research line
+   COLOUR white ground, ink #1f1a1c, brick #b5442f, slate blue #4f76a3, plum-charcoal #4a3140, oat #ece3d4
+   TYPE Familjen Grotesk 700 display + Source Sans 3 text
+   LAYOUT laptop: stripe band full width, name block left on it, portrait right overlapping; phone: name, portrait, links stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161214);--ink:light-dark(#1f1a1c,#efe8e2);--soft:light-dark(#5b5257,#b9aeb3);--line:light-dark(#e6ded6,#33292e);--oat:light-dark(#f3ece1,#221b1e);--brick:light-dark(#b5442f,#e2795f);--slate:light-dark(#4f76a3,#8fb2db);--plum:light-dark(#4a3140,#c79ab4);--sage:light-dark(#6b7b4e,#a9bb86)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
+h3{font-size:20px;letter-spacing:-.01em}
+a{color:inherit;text-decoration-color:var(--brick);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--slate);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lede{color:var(--soft);max-width:62ch;margin:0 0 28px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav b{font-family:"Familjen Grotesk",sans-serif;font-size:18px;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px;color:var(--soft)}
+nav .links a:hover{background:var(--oat);color:var(--ink)}
+.hero{position:relative;background:var(--oat);overflow:hidden}
+.knit{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.card{background:var(--bg);border-radius:20px;padding:clamp(24px,3.4vw,44px);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(40,20,30,.35)}
+.card h1{font-size:clamp(42px,6vw,64px)}
+.role{font-size:19px;margin:14px 0 18px;color:var(--soft)}
+.role strong{color:var(--ink);font-weight:600}
+.bio{margin:0 0 22px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;font-size:15px;padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:99px}
+.chips i{width:12px;height:12px;border-radius:50%;flex:none}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);font-size:16px;background:none;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.portrait{margin:0;justify-self:center;width:min(100%,400px)}
+.portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 22px 22px;border:8px solid var(--bg);box-shadow:0 24px 50px -28px rgba(40,20,30,.55)}
+.portrait figcaption{text-align:center;font-size:14px;color:var(--soft);margin-top:12px;background:var(--bg);border-radius:99px;padding:4px 14px;width:max-content;max-width:100%;margin-inline:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.stats div{background:var(--bg);padding:14px 16px}
+.stats b{display:block;font:700 clamp(26px,3vw,34px)/1 "Familjen Grotesk",sans-serif}
+.stats span{font-size:14px;color:var(--soft)}
+.threads{display:grid;gap:44px}
+.thread{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding-top:28px;border-top:6px solid var(--c)}
+.thread>header p{color:var(--soft);margin:10px 0 0}
+.thread>header h3{font-size:26px;color:var(--c)}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.proj{border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.proj h4{margin:0;font:700 18px/1.25 "Familjen Grotesk",sans-serif}
+.proj p{margin:0;font-size:16px}
+.proj .who{font-size:14px;color:var(--soft);margin-top:auto}
+.status{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c);white-space:nowrap}
+.pubs{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.pubs li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pubs .yr{font-weight:600;color:var(--soft);white-space:nowrap}
+.pubs em{font-style:italic}
+.me{font-weight:600}
+.sub{font:700 15px/1 "Source Sans 3",sans-serif;color:var(--soft);margin:34px 0 4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline}
+.list li small{grid-column:1/-1;color:var(--soft);font-size:15px}
+.list .d{white-space:nowrap;color:var(--soft);font-size:15px;text-align:right}
+.amt{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-top:18px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+.oat{background:var(--oat)}
+.mentees{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:14px}
+.mentees div{background:var(--bg);border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+.mentees b{display:block}
+.mentees span{font-size:14px;color:var(--soft)}
+.mentees p{margin:8px 0 0;font-size:15px}
+footer{background:var(--plum);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+footer h2{color:#fff}
+footer p{margin:6px 0;opacity:.88}
+footer a{color:#fff;text-decoration-color:#e2795f}
+footer .btn{border-color:#fff;color:#fff}
+:root[data-theme=dark] footer{background:#2a1c24}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) footer{background:#2a1c24}}
+@media(max-width:900px){.thread{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.projects,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;width:min(70%,280px)}nav b{display:none}.pubs li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knit path{animation:none!important}}
+.knit path{animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-40px)}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><b>Junming Zhang</b><div class="links">
+<a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#grants">Grants &amp; awards</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a><a href="Zhang_CV.pdf" target="_blank" rel="noopener">CV</a></div></div></nav>
+
+<header class="hero" id="about">
+<svg class="knit" id="knit" aria-hidden="true" preserveAspectRatio="none"></svg>
+<div class="wrap">
+<div class="card">
+<h1>Junming Zhang</h1>
+<p class="role"><strong>Ph.D. candidate in Social Psychology</strong>, Purdue University<br>Diversity, Identity &amp; Prejudice Lab, advised by Dr. Teri Kirby</p>
+<p class="bio">I study how people make sense of diversity and equity efforts, and of intergroup cultural exchange. My work asks how both dominant and marginalized group members respond when organizations adopt, reframe, or roll back DEI initiatives, and when borrowing from another group’s culture is seen as appreciation versus appropriation.</p>
+<ul class="chips" aria-label="Research lines">
+<li><i style="background:var(--brick)"></i>DEI initiatives &amp; rollbacks</li>
+<li><i style="background:var(--slate)"></i>Cultural appropriation</li>
+<li><i style="background:var(--plum)"></i>Perceptions of diversity</li>
+</ul>
+<div class="cta"><a class="btn solid" href="#research">See my research</a><a class="btn" href="Zhang_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a class="btn" href="mailto:junmingzhang@purdue.edu">Email me</a></div>
+<div class="stats">
+<div><b>3</b><span>publications</span></div>
+<div><b>4</b><span>papers under review</span></div>
+<div><b>7</b><span>research grants as PI</span></div>
+<div><b>7</b><span>undergraduates mentored</span></div>
+</div>
+</div>
+<figure class="portrait"><img src="headshot.jpg" alt="Portrait of Junming Zhang outdoors in front of autumn leaves"><figcaption>Ph.D. expected May 2028</figcaption></figure>
+</div>
+</header>
+
+<section class="band" id="research"><div class="wrap">
+<h2>Research</h2>
+<p class="lede">Three connected lines of work, each using experiments, multilevel modeling, and mixed methods to understand intergroup responses to equity efforts and cultural exchange.</p>
+<div class="threads" id="threads"></div>
+</div></section>
+
+<section class="band oat" id="publications"><div class="wrap">
+<h2>Publications</h2>
+<p class="lede">* undergraduate mentee &nbsp;·&nbsp; † shared lead authorship</p>
+<p class="sub">Peer-reviewed</p>
+<ul class="pubs" id="pubs"></ul>
+<p class="sub">Under review</p>
+<ul class="pubs" id="review"></ul>
+<p class="sub">In progress</p>
+<ul class="pubs" id="wip"></ul>
+</div></section>
+
+<section class="band" id="talks"><div class="wrap two">
+<div>
+<h2>Talks</h2>
+<ul class="list" id="talklist"></ul>
+</div>
+<div>
+<h2>Posters</h2>
+<ul class="list" id="posterlist"></ul>
+<details><summary>Earlier posters (2021–2023)</summary><ul class="list" id="oldposters"></ul></details>
+</div>
+</div></section>
+
+<section class="band oat" id="grants"><div class="wrap two">
+<div>
+<h2>Research grants</h2>
+<ul class="list" id="grantlist"></ul>
+</div>
+<div>
+<h2>Honors &amp; awards</h2>
+<ul class="list" id="awardlist"></ul>
+<details><summary>Undergraduate honors (University of Richmond)</summary><ul class="list" id="ugawards"></ul></details>
+</div>
+</div></section>
+
+<section class="band" id="teaching"><div class="wrap">
+<div class="two">
+<div>
+<h2>Teaching</h2>
+<ul class="list" id="teachlist"></ul>
+<p class="sub">Certification</p>
+<ul class="list"><li><span>Certificate in Foundations of College Teaching, Center for Instructional Excellence, Purdue</span><span class="d">2023</span></li></ul>
+</div>
+<div>
+<h2>Service</h2>
+<ul class="list" id="servicelist"></ul>
+<p class="sub">Methods training</p>
+<p style="margin:8px 0 0">Graduate certificates in Psychological Statistics and in Advanced Methods in the Behavioral, Health, and Social Sciences (expected 2027). Coursework and workshops in multilevel modeling, meta-analysis, computational text analysis, SEM with lavaan, people analytics, and qualitative methods. Fellow, Summer Institute in Social and Personality Psychology, Northwestern (2025).</p>
+</div>
+</div>
+<h2 style="margin-top:56px">Mentorship</h2>
+<p class="lede">Undergraduate researchers I have mentored in the Diversity, Identity &amp; Prejudice Lab.</p>
+<div class="mentees" id="mentees"></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+<div><h2>Get in touch</h2>
+<p>Department of Psychological Sciences, Purdue University<br>West Lafayette, IN 47907</p>
+<p>junmingzhang@purdue.edu</p></div>
+<div class="cta" style="justify-content:flex-end"><a class="btn" href="Zhang_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="mailto:junmingzhang@purdue.edu">Email</a><a class="btn" href="#about">Back to top</a></div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const me=s=>esc(s).replace(/Zhang, J\.?/g,'<span class="me">Zhang, J.</span>');
+
+const threads=[
+{c:'--brick',name:'DEI initiatives & rollbacks',blurb:'How people read organizations’ diversity commitments, and what happens to trust and belonging when those commitments are reframed or withdrawn.',projects:[
+{t:'Organizational DEI Removal Undermines Public Trust and Identity Safety',s:'Under review',a:'As companies scale back DEI programs, what do people conclude about them? Across four experiments, this project tests how learning that an organization removed its DEI policies shapes trust, perceived hypocrisy, loyalty, and identity safety among people of different racial and political groups, and whether zero-sum beliefs about diversity change those reactions. A follow-up compares DEI removal with removal of an environmental policy to separate reactions to DEI from reactions to policy change in general.',w:'With Max Miller, Rachel Hand*, Teri Kirby'},
+{t:'Identity Safety or Threat? White Women’s Responses to Intersectional Diversity Initiatives',s:'Under review',a:'White women belong to both an advantaged racial group and a disadvantaged gender group. This project examines whether diversity initiatives that center other groups, or that frame inclusion intersectionally, signal safety or threat to White women, testing effects on perceived organizational support, procedural fairness, threat, and DEI attitudes.',w:'With Linh Pham, Teri Kirby'},
+{t:'Belonging Rhetoric as a Motivated Process of System Maintenance',s:'Invited resubmission, PSPB',a:'Organizations increasingly replace the language of “diversity” with “belonging.” This project examines why that framing appeals to dominant-group members, testing the idea that colorblind ideology motivates support for belonging initiatives because they can maintain existing hierarchies while appearing inclusive.',w:'With Teri Kirby, Yanzhe Zeng'},
+{t:'Who Counts as Diverse? The Strategic Broadening and Narrowing of Diversity',s:'Frontiers in Psychology, 2024',a:'“Diversity” can mean race and gender, or almost any difference at all. This paper examines how people strategically widen or narrow the definition of diversity in ways that serve their group’s interests, and what that flexibility means for who benefits from diversity efforts.',w:'With Teri Kirby'}]},
+{c:'--slate',name:'Cultural appropriation',blurb:'When adopting another group’s culture is seen as appreciation, and when it is seen as appropriation, from the perspective of the communities whose culture is borrowed.',projects:[
+{t:'Who Takes and How: Actor Identity and Engagement in Black Americans’ Perceptions of Cultural Appropriation',s:'Under review',a:'Using systematically varied scenarios across cultural domains, this multi-study project examines how Black Americans judge outgroup cultural adoption. It separates who is adopting a cultural practice from how they engage with it, showing how perceived similarity and exploitation shape judgments and distinguishing everyday cultural exchange from appropriation and racist appropriation.',w:'With Linh Pham, Abigael Click*, Teri Kirby'},
+{t:'Intergroup Cultural Adoption: When Is It Appropriation?',s:'Social and Personality Psychology Compass, 2025',a:'A theoretical review that brings together scattered work on cultural appropriation, proposing a framework for when cultural adoption across group lines is perceived as appropriation and identifying open questions for social psychology.',w:'With Teri Kirby'},
+{t:'Cultural Appropriation as Threat Response',s:'Data analysis, Study 3',a:'Why do dominant-group members adopt other groups’ cultures? This project tests whether appropriation can serve as a response to threat, examining dominant-group members’ motives for taking up minority-group cultural practices.',w:'With Teri Kirby, Yanzhe Zeng'}]},
+{c:'--plum',name:'Perceptions of diversity',blurb:'The beliefs people hold about diversity itself: whether it conflicts with other goals, who it includes, and which cues make people feel they belong.',projects:[
+{t:'Lay Perceptions of Diversity–Performance Goal Conflict',s:'Data collection, Study 4',a:'Do people believe that pursuing diversity comes at the cost of performance? This project measures lay beliefs that diversity and performance goals conflict, distinguishing beliefs that the goals are inherently at odds from beliefs that they compete for resources, and tests how these beliefs connect political orientation to diversity outcomes.',w:'With Ziqi Yao, Rick Z. Yang, Franki Kung'},
+{t:'Meta-Analysis of Identity Safety Cues',s:'Coding',a:'A meta-analysis synthesizing experimental research on identity safety cues, estimating how strongly such cues foster identity safety and related outcomes and which features of cues and samples make them more or less effective.',w:'With Anna H. Li (shared lead), Teri Kirby, Margo Monteith'},
+{t:'Asian Americans’ Perceptions of Diversity and Diversity Initiatives',s:'Planning, Study 3',a:'Asian Americans are often left out of how organizations define diversity. This project examines whether Asian Americans see themselves as included in diversity and diversity initiatives, and how that shapes their responses to those efforts.',w:'With Teri Kirby'},
+{t:'Hometown Diversity and Race Essentialism',s:'Honors thesis, University of Richmond',a:'Does growing up somewhere diverse reduce the belief that race reflects deep, fixed differences? This project examined how hometown diversity relates to race essentialism and the role that the quality of interracial friendships plays in that relationship.',w:'With Kristjen Lundberg, Karen Kochel'}]}
+];
+
+document.getElementById('threads').innerHTML=threads.map(t=>`<article class="thread" style="--c:var(${t.c})"><header><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p></header><div class="projects">${t.projects.map(p=>`<div class="proj"><span class="status">${esc(p.s)}</span><h4>${esc(p.t)}</h4><p>${esc(p.a)}</p><span class="who">${esc(p.w)}</span></div>`).join('')}</div></article>`).join('');
+
+const pubs=[
+['2025','Kirby, T.A. & Zhang, J. (2025). Intergroup cultural adoption: When is it appropriation? ','Social and Personality Psychology Compass.'],
+['2024','Zhang, J. & Kirby, T.A. (2024). Who counts as diverse? The strategic broadening and narrowing of diversity. ','Frontiers in Psychology.'],
+['2023','Knouse, L.E., Ziegler, M., Lavine, I., Zhang, J., Cheng, Y., & Ain, H.U. (2023). Avoidant automatic thoughts are associated with task avoidance and inattention in the moment. ','Cognitive Therapy and Research.','https://doi.org/10.1007/s10608-023-10410-8']];
+document.getElementById('pubs').innerHTML=pubs.map(p=>`<li><span class="yr">${p[0]}</span><span>${me(p[1])}<em>${esc(p[2])}</em>${p[3]?` <a href="${esc(p[3])}">doi</a>`:''}</span></li>`).join('');
+const review=[
+['Under review','Zhang, J., Miller, M.A., Hand, R.L.*, & Kirby, T.A. Organizational DEI removal undermines public trust and identity safety.'],
+['Resubmission','Kirby, T.A., Zhang, J., & Zeng, Y. Belonging rhetoric as a motivated process of system maintenance. Invited resubmission at Personality and Social Psychology Bulletin.'],
+['Under review','Zhang, J., Pham, L.N.H., & Kirby, T.A. Identity safety or threat? Examining White women’s responses to intersectional diversity initiatives.'],
+['Under review','Zhang, J., Pham, L.N.H., Click, A.S.*, & Kirby, T.A. Who takes and how: Disentangling actor identity and engagement in Black Americans’ perceptions of cultural appropriation.']];
+document.getElementById('review').innerHTML=review.map(p=>`<li><span class="yr">${p[0]}</span><span>${me(p[1])}</span></li>`).join('');
+const wip=[
+['Study 4','Zhang, J., Yao, Z., Yang, R.Z., & Kung, F.Y.H. Lay perceptions of diversity–performance goal conflict and diversity outcome.'],
+['Study 3','Zhang, J. & Kirby, T.A. Asian Americans’ perception of diversity and diversity initiatives.'],
+['Coding','†Zhang, J., Li, A.H., Kirby, T.A., & Monteith, M.J. Meta-analysis examining the effects of identity safety cues on facilitating identity safety and other outcomes.'],
+['Study 3','Kirby, T.A., Zhang, J., & Zeng, Y. Cultural appropriation as threat response.']];
+document.getElementById('wip').innerHTML=wip.map(p=>`<li><span class="yr">${p[0]}</span><span>${me(p[1])}</span></li>`).join('');
+
+const L=(id,rows)=>document.getElementById(id).innerHTML=rows.map(r=>`<li><span>${esc(r[0])}</span><span class="d">${esc(r[1])}</span>${r[2]?`<small>${esc(r[2])}</small>`:''}</li>`).join('');
+L('talklist',[
+['The Shifting DEI Landscape: Understanding Resistance and Its Consequences','Feb 2027','Chaired symposium (with T. Kirby), SPSP, Philadelphia'],
+['Organizational DEI Rollback Undermines Public Trust and Identity Safety','Nov 2025','Invited talk, Morality Lab (Liane Young), Boston College'],
+['Organizational DEI Removal Undermines Public Trust and Identity Safety','Jun 2026','Symposium talk, SPSSI, New Orleans'],
+['Appropriator Identity and Exploitation Shape Perceptions of Cultural Appropriation','Jun 2025','Paper talk, SPSSI, Portland'],
+['Are Diversity Initiatives Identity Safety Cues for White Women?','Apr 2024','Paper talk, Midwestern Psychological Association, Chicago'],
+['Colorblindness Motivates Support for Belonging Initiatives Among Dominant Groups','Feb 2024','Symposium talk (Kirby & Zhang), SPSP, San Diego']]);
+L('posterlist',[
+['Corporate DEI Rollbacks Reduce Public Trust and Identity Safety','2026','SPSP, Chicago'],
+['The Organizational Impact of Removing DEI Policies','2026','Hand*, Zhang, Miller, & Kirby. Purdue Psychology Undergraduate Research Conference. Best Poster Award'],
+['Identity Safety or Threat? Outgroup Diversity Initiatives Create Threat Amongst White Women','2025','SPSP, Denver'],
+['Diversity Initiatives and the Threat Response of White Women','2024','Whitehair*, Zhang, & Kirby. Purdue Summer Undergraduate Research Conference. SROP Research Excellence Award'],
+['Understanding and Defining Cultural Appropriation','2024','Click*, Zhang, & Kirby. SPSP, San Diego'],
+['Who Counts as Diverse? The Strategic Broadening and Narrowing of Diversity','2024','GPIR Pre-Conference, SPSP, San Diego'],
+['Threatened by Intersectionality? White Women’s Perceptions of Intersectional Diversity Initiatives','2024','SPSP, San Diego']]);
+L('oldposters',[
+['Hometown Diversity and Race Essentialism: The Role of Interracial Friendship Quality','2023','Zhang, Lundberg, & Kochel. SPSP, Atlanta'],
+['Personality Matters: Neuroticism, Conscientiousness, and College Students’ Avoidance in Daily Life','2021','Ziegler, Zhang, & Ain. ABCT Clinical Psychology in Liberal Arts Colleges']]);
+
+const G=(id,rows)=>document.getElementById(id).innerHTML=rows.map(r=>`<li><span>${esc(r[0])}${r[2]?` <span class="amt">${esc(r[2])}</span>`:''}</span><span class="d">${esc(r[1])}</span>${r[3]?`<small>${esc(r[3])}</small>`:''}</li>`).join('');
+G('grantlist',[
+['Capaldi Summer Research Award, Purdue','2026','$1,270','Identity safety or threat? Intersectional diversity initiatives among White women'],
+['Small Research Grant, Purdue Graduate Student Government','2026','$450','Reactions to organizational intersectional diversity initiatives'],
+['Clara Mayo Grant, SPSSI','2026','$500','Cultural appreciation or appropriation? Black Americans’ perceptions of outgroup cultural adoption (Co-PI: T. Kirby)'],
+['Small Research Grant, Purdue Graduate Student Government','2025','$750','Reactions to corporate DEI rollbacks'],
+['Graduate Research Innovation Grant, Purdue','2025','$1,000','Asian Americans’ perceptions of diversity initiatives (Co-PI: T. Kirby)'],
+['Graduate Research Innovation Grant, Purdue','2024','$1,000','Dominant group members’ motivation for cultural appropriation (Co-PI: T. Kirby)'],
+['Academic Year Research Grant, University of Richmond','2022','$500','Interracial friendship quality and race essentialism']]);
+G('awardlist',[
+['David A. Santogrossi Graduate Instructor Award, Honorable Mention','2026','$100'],
+['Capaldi Academic Expertise and Professional Development Award','2026','$300'],
+['Schaeuble Award for Quantitative Approaches to Psychological Science','2025','$1,500'],
+['Elected Fellow, Summer Institute for Social and Personality Psychology','2025'],
+['Psi Chi Unrestricted Travel Grant','2025','$373'],
+['Purdue Graduate Student Professional Development Grant','2025','$500'],
+['Purdue Graduate Student Travel Grants','2024, 2025','$800'],
+['Invited Speaker, Intersectionality Roundtable, SPSP','2024','$250'],
+['Ross-Lynn Research Scholar, Purdue','2023–24'],
+['SPSP Graduate Diversity Registration Stipend','2023','$181'],
+['Purdue Libraries Open Access Publishing Fund','2023','$2,970']]);
+G('ugawards',[
+['B.A. Summa Cum Laude, Psychology and Women, Gender, and Sexuality Studies','2022'],
+['Dean’s List, every semester','2018–22'],
+['Summer Research Fellowship','2021','$4,000'],
+['Student Travel Grant','2021','$500'],
+['Holt Summer Study Abroad Scholarship','2019','$2,000']]);
+
+L('teachlist',[
+['Instructor of Record, PSYC 240: Introduction to Social Psychology','2025, 2026','Asynchronous online, Purdue'],
+['Teaching Assistant, PSYC 201: Introduction to Statistics in Psychology','Spring 2026'],
+['Teaching Assistant, PSYC 354: Close Relationships','Fall 2025'],
+['Teaching Assistant, PSYC 390: Cultural Psychology','Spring 2025','Guest lecture: The who and how of cultural appropriation'],
+['Teaching Assistant, PSYC 392: Psychology of the Climate Crisis','Fall 2024'],
+['Guest lectures, PSYC 240: Introduction to Social Psychology','2022, 2023','Prejudice; Responding to and reducing prejudice']]);
+L('servicelist',[
+['Chair and Faculty Liaison, PSY Graduate Community Success Committee','2025–27'],
+['Student Organizer, Purdue Social Psychology Colloquium','2025–26'],
+['Reviewer, Application Statement Feedback Program','2023, 2024'],
+['Chair of Events Committee, PSY Graduate D.E.I. Committee','2022–24'],
+['Ph.D. Personal Statement Reviewer, SPSP Student Committee','2022']]);
+
+const mentees=[
+['Rachel Hand','2025–26 · Honors College Future Mentors','Best Poster Award and departmental research grant; co-author on the DEI removal paper'],
+['Lily Whitehair','Summer 2024 · SROP','SROP Research Excellence Award; now a master’s student at Northern Illinois University'],
+['Abigael Click','Summer 2023 · LSAMP','Lead-author poster at SPSP 2024; now a social psychology Ph.D. student at UConn'],
+['Rachel Florkiewicz','2023–24 · Psychology Mentorship Program','Now a social psychology Ph.D. student at Purdue'],
+['Wendy Chung','2025–26 · Psychology Mentorship Program',''],
+['Maggie Miller','2024–25 · Psychology Mentorship Program',''],
+['Onyell Wilson','Fall 2023 · Psychology Mentorship Program','']];
+document.getElementById('mentees').innerHTML=mentees.map(m=>`<div><b>${esc(m[0])}</b><span>${esc(m[1])}</span>${m[2]?`<p>${esc(m[2])}</p>`:''}</div>`).join('');
+
+const s=document.getElementById('knit');
+const cols=['var(--brick)','var(--slate)','var(--plum)','#d9c9b0','var(--sage)','#c98a5a','var(--slate)','var(--brick)','#d9c9b0','var(--plum)'];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const drawKnit=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;seed=7;const gap=Math.max(16,H/26);let out='';let i=0;
+for(let y=gap/2;y<H+gap;y+=gap){const amp=3+rnd()*5,len=60+rnd()*60,ph=rnd()*len;let d=`M${-80-ph} ${y.toFixed(1)}`;for(let x=-80-ph;x<W+80;x+=len/2){d+=` q${len/4} ${(i%2?amp:-amp).toFixed(1)} ${len/2} 0`}
+const c=cols[i%cols.length],w=(gap*(.35+rnd()*.35)).toFixed(1);out+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(2+rnd()*3).toFixed(1)} ${(1.5+rnd()*2).toFixed(1)}" opacity="${(.22+rnd()*.25).toFixed(2)}"/>`;i++}
+s.innerHTML=out};
+const ro=new ResizeObserver(drawKnit);ro.observe(s);
+}
+</script>
+</body>
+</html>
