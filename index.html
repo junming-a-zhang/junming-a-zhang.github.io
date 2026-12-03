@@ -128,11 +128,12 @@ footer .btn{border-color:#fff;color:#fff}
 <div class="card">
 <h1>Junming Zhang</h1>
 <p class="role"><strong>Ph.D. candidate in Social Psychology</strong>, Purdue University<br>Diversity, Identity &amp; Prejudice Lab, advised by Dr. Teri Kirby</p>
-<p class="bio">I study how people make sense of diversity and equity efforts, and of intergroup cultural exchange. My work asks how both dominant and marginalized group members respond when organizations adopt, reframe, or roll back DEI initiatives, and when borrowing from another group’s culture is seen as appreciation versus appropriation.</p>
+<p class="bio">I study how people make sense of diversity and equity efforts, and of intergroup cultural exchange. My work asks how both dominant and marginalized group members respond when organizations adopt, reframe, or roll back DEI initiatives, when borrowing from another group’s culture is seen as appreciation versus appropriation, and how intergroup bias shapes the way people think about AI and automation.</p>
 <ul class="chips" aria-label="Research lines">
 <li><i style="background:var(--brick)"></i>DEI initiatives &amp; rollbacks</li>
 <li><i style="background:var(--slate)"></i>Cultural appropriation</li>
 <li><i style="background:var(--plum)"></i>Perceptions of diversity</li>
+<li><i style="background:var(--sage)"></i>AI &amp; intergroup relations</li>
 </ul>
 <div class="cta"><a class="btn solid" href="#research">See my research</a><a class="btn" href="Zhang_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a class="btn" href="mailto:junmingzhang@purdue.edu">Email me</a></div>
 </div>
@@ -142,7 +143,7 @@ footer .btn{border-color:#fff;color:#fff}
 
 <section class="band" id="research"><div class="wrap">
 <h2>Research</h2>
-<p class="lede">Three connected lines of work, each using experiments, multilevel modeling, and mixed methods to understand intergroup responses to equity efforts and cultural exchange.</p>
+<p class="lede">Four connected lines of work, each using experiments, multilevel modeling, and mixed methods to understand intergroup responses to equity efforts, cultural exchange, and technology.</p>
 <div class="threads" id="threads"></div>
 </div></section>
 
@@ -262,10 +263,13 @@ const threads=[
 {t:'Lay Perceptions of Diversity–Performance Goal Conflict',s:'Data collection, Study 4',a:'Do people believe that pursuing diversity comes at the cost of performance? This project measures lay beliefs that diversity and performance goals conflict, distinguishing beliefs that the goals are inherently at odds from beliefs that they compete for resources, and tests how these beliefs connect political orientation to diversity outcomes.',w:'With Ziqi Yao, Rick Z. Yang, Franki Kung'},
 {t:'Meta-Analysis of Identity Safety Cues',s:'Coding',a:'A meta-analysis synthesizing experimental research on identity safety cues, estimating how strongly such cues foster identity safety and related outcomes and which features of cues and samples make them more or less effective.',w:'With Anna H. Li (shared lead), Teri Kirby, Margo Monteith'},
 {t:'Asian Americans’ Perceptions of Diversity and Diversity Initiatives',s:'Planning, Study 3',a:'Asian Americans are often left out of how organizations define diversity. This project examines whether Asian Americans see themselves as included in diversity and diversity initiatives, and how that shapes their responses to those efforts.',w:'With Teri Kirby'},
-{t:'Hometown Diversity and Race Essentialism',s:'Honors thesis, University of Richmond',a:'Does growing up somewhere diverse reduce the belief that race reflects deep, fixed differences? This project examined how hometown diversity relates to race essentialism and the role that the quality of interracial friendships plays in that relationship.',w:'With Kristjen Lundberg, Karen Kochel'}]}
+{t:'Hometown Diversity and Race Essentialism',s:'Honors thesis, University of Richmond',a:'Does growing up somewhere diverse reduce the belief that race reflects deep, fixed differences? This project examined how hometown diversity relates to race essentialism and the role that the quality of interracial friendships plays in that relationship.',w:'With Kristjen Lundberg, Karen Kochel'}]},
+{c:'--sage',name:'AI & intergroup relations',blurb:'How existing group biases shape the way people think about AI and automation, and who they believe it will replace.',projects:[
+{t:'Prejudice and Automation',s:'Planning, Study 5',a:'When a customer service job could go to a robot, does it matter who currently holds it? This project tests whether prejudice underlies decisions about which jobs get automated, examining whether people are more likely to choose a robot server when the human server being replaced is Black rather than White, and whether racial attitudes such as symbolic racism drive that choice.'},
+{t:'AI and Job Displacement',s:'Planning, Study 2',a:'People often picture AI as having a social identity. This project examines how AI’s perceived race, social class, and gender shape beliefs about whose jobs AI will displace across social groups, and how those beliefs in turn shape support for policies that address job displacement.'}]}
 ];
 
-document.getElementById('threads').innerHTML=threads.map(t=>`<article class="thread" style="--c:var(${t.c})"><header><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p></header><div class="projects">${t.projects.map(p=>`<div class="proj"><span class="status">${esc(p.s)}</span><h4>${esc(p.t)}</h4><p>${esc(p.a)}</p><span class="who">${esc(p.w)}</span></div>`).join('')}</div></article>`).join('');
+document.getElementById('threads').innerHTML=threads.map(t=>`<article class="thread" style="--c:var(${t.c})"><header><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p></header><div class="projects">${t.projects.map(p=>`<div class="proj"><span class="status">${esc(p.s)}</span><h4>${esc(p.t)}</h4><p>${esc(p.a)}</p>${p.w?`<span class="who">${esc(p.w)}</span>`:''}</div>`).join('')}</div></article>`).join('');
 
 const pubs=[
 ['2025','Kirby, T.A. & Zhang, J. (2025). Intergroup cultural adoption: When is it appropriation? ','Social and Personality Psychology Compass.'],
