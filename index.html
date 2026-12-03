@@ -93,6 +93,22 @@ footer p{margin:6px 0;opacity:.88}
 footer a{color:#fff;text-decoration-color:#e2795f}
 footer .btn{border-color:#fff;color:#fff}
 :root[data-theme=dark] footer{background:#2a1c24}
+.pa{background:light-dark(#eef2f7,#121820)}
+.pagrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pacard{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pacard .shot{display:block;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+.pacard .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.pacard .shot:hover img{transform:scale(1.02)}
+.pacard .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pacard h3{font-size:23px}
+.pacard .q{margin:0;color:var(--soft)}
+.pacard h4{margin:6px 0 0;font:600 15px/1.3 "Source Sans 3",sans-serif;color:var(--slate)}
+.pacard ul{margin:0;padding-left:20px;font-size:16px}
+.pacard li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0!important;margin:4px 0 0!important}
+.tags li{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--oat);margin:0!important}
+.pacard .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:820px){.pagrid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) footer{background:#2a1c24}}
 @media(max-width:900px){.thread{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.projects,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -104,7 +120,7 @@ footer .btn{border-color:#fff;color:#fff}
 </head>
 <body>
 <nav aria-label="Sections"><div class="wrap"><b>Junming Zhang</b><div class="links">
-<a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#grants">Grants &amp; awards</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a><a href="Zhang_CV.pdf" target="_blank" rel="noopener">CV</a></div></div></nav>
+<a href="#research">Research</a><a href="#people-analytics">People analytics</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#grants">Grants &amp; awards</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a><a href="Zhang_CV.pdf" target="_blank" rel="noopener">CV</a></div></div></nav>
 
 <header class="hero" id="about">
 <svg class="knit" id="knit" aria-hidden="true" preserveAspectRatio="none"></svg>
@@ -134,6 +150,41 @@ footer .btn{border-color:#fff;color:#fff}
 <h2>Research</h2>
 <p class="lede">Three connected lines of work, each using experiments, multilevel modeling, and mixed methods to understand intergroup responses to equity efforts and cultural exchange.</p>
 <div class="threads" id="threads"></div>
+</div></section>
+
+<section class="band pa" id="people-analytics"><div class="wrap">
+<h2>People analytics</h2>
+<p class="lede">Applied projects from PSY 692 People Analytics (<a href="https://www.linkedin.com/in/mengyang-cao/" target="_blank" rel="noopener">Dr. Mengyang Cao</a>), Purdue, Fall 2025. In each, I played an in-house analyst: I merged and cleaned raw HR data, chose the research questions, ran the analyses in R, and presented findings and actions to a non-technical HR leader. Data are course case datasets.</p>
+<div class="pagrid">
+<article class="pacard">
+<a class="shot" href="PeopleAnalytics_Engagement_Retention.pdf" target="_blank" rel="noopener"><img src="pa_engagement.jpg" alt="Slide from the engagement report: manager satisfaction by job role, with the lowest-rated roles boxed"></a>
+<div class="body">
+<h3>Employee engagement and retention</h3>
+<p class="q">A new head of HR at a 1,470-person company wants to know where engagement is weak and what drives employees to leave.</p>
+<h4>What I did</h4>
+<ul><li>Merged employee records, a six-item engagement survey, and attrition outcomes six months later</li><li>Compared engagement across departments and job roles, then modeled attrition with logistic regression, testing whether effects differed by department</li></ul>
+<h4>What I found</h4>
+<ul><li>Manager satisfaction was the lowest-rated item and the only one that varied significantly across departments and roles; the roles with the highest attrition, such as sales representatives, rated their managers lowest</li><li>Each one-point gain in job, career development, manager, or work–life satisfaction lowered the odds of leaving by about 25–40%</li><li>Frequent overtime was linked to 2–3 times higher odds of leaving, and business travel also raised risk, consistently across departments</li></ul>
+<h4>What I recommended</h4>
+<ul><li>Manager development targeted at the lowest-rated roles, overtime limits and flexible schedules for travelers, stronger internal mobility, and sharing practices from R&amp;D, the department with the lowest attrition</li></ul>
+<ul class="tags"><li>R</li><li>Data merging and cleaning</li><li>ANOVA</li><li>Logistic regression</li><li>Moderation</li><li>Survey analytics</li></ul>
+<a class="btn" href="PeopleAnalytics_Engagement_Retention.pdf" target="_blank" rel="noopener">View slide deck (PDF)</a>
+</div></article>
+<article class="pacard">
+<a class="shot" href="PeopleAnalytics_Selection_Pipeline.pdf" target="_blank" rel="noopener"><img src="pa_selection.jpg" alt="Slide from the selection report: table of which interview components predict job performance, promotion, and attrition"></a>
+<div class="body">
+<h3>Data analyst selection pipeline</h3>
+<p class="q">A tech company's head of recruiting wants to know whether the hiring process for entry-level data analysts is fair, predictive, and well designed.</p>
+<h4>What I did</h4>
+<ul><li>Linked interview scores, offer and acceptance outcomes, and two years of post-hire performance, promotion, and attrition</li><li>Used logistic regression and mediation analysis to test offer decisions, adverse impact, the SQL coaching program, offer acceptance, and the predictive validity of each interview</li></ul>
+<h4>What I found</h4>
+<ul><li>Interview performance was the only meaningful predictor of offers; gender, university tier, and resume score were not, suggesting a fair process</li><li>SQL coaching raised technical interview scores, which in turn raised offer likelihood, with no direct advantage of its own</li><li>The statistics interview best predicted first-year performance and the behavioral interview predicted least; interview scores did not predict attrition</li><li>Each one-point gain in candidate experience raised offer acceptance odds by about 50%; pay was the most cited reason for declining</li></ul>
+<h4>What I recommended</h4>
+<ul><li>Weight technical interviews more heavily or redesign the behavioral interview, expand SQL coaching, benchmark compensation, and review onboarding and role fit to address attrition</li></ul>
+<ul class="tags"><li>R</li><li>Selection and validity</li><li>Adverse impact</li><li>Mediation</li><li>Logistic regression</li><li>Recruiting analytics</li></ul>
+<a class="btn" href="PeopleAnalytics_Selection_Pipeline.pdf" target="_blank" rel="noopener">View slide deck (PDF)</a>
+</div></article>
+</div>
 </div></section>
 
 <section class="band oat" id="publications"><div class="wrap">
@@ -183,7 +234,7 @@ footer .btn{border-color:#fff;color:#fff}
 <h2>Service</h2>
 <ul class="list" id="servicelist"></ul>
 <p class="sub">Methods training</p>
-<p style="margin:8px 0 0">Graduate certificates in Psychological Statistics and in Advanced Methods in the Behavioral, Health, and Social Sciences (expected 2027). Coursework and workshops in multilevel modeling, meta-analysis, computational text analysis, SEM with lavaan, people analytics, and qualitative methods. Fellow, Summer Institute in Social and Personality Psychology, Northwestern (2025).</p>
+<p style="margin:8px 0 0">Graduate certificates in Psychological Statistics and in Advanced Methods in the Behavioral, Health, and Social Sciences (expected 2027). Coursework and workshops in multilevel modeling, meta-analysis, computational text analysis, SEM with lavaan, people analytics (see the <a href="#people-analytics">projects above</a>), and qualitative methods. Fellow, Summer Institute in Social and Personality Psychology, Northwestern (2025).</p>
 </div>
 </div>
 <h2 style="margin-top:56px">Mentorship</h2>
